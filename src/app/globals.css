@@ -1,0 +1,314 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --paper: #f5f2ea;
+  --surface: #fdfcf8;
+  --ink: #17140f;
+  --ink-soft: #4e4a41;
+  --muted: #6e6960;
+  --line: rgba(28, 26, 23, 0.12);
+  --accent: #a4471f;
+  --accent-deep: #7c3115;
+  --gold: #b98a2f;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply antialiased;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: "Manrope", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    "Helvetica Neue", Arial, sans-serif;
+  font-feature-settings: "ss01", "cv11";
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
+}
+
+.font-display {
+  font-family: "Playfair Display", ui-serif, "New York", Georgia, "Times New Roman", serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* Сбалансированные переносы в заголовках — премиальная типографика */
+h1,
+h2,
+h3,
+h4 {
+  text-wrap: balance;
+}
+
+.font-display em,
+.font-display i {
+  font-style: italic;
+}
+
+/* Reveal on scroll */
+.reveal {
+  opacity: 0;
+  transform: translateY(26px);
+  transition:
+    opacity 0.8s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Underline link hover */
+.link-line {
+  position: relative;
+}
+.link-line::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -3px;
+  height: 1px;
+  width: 100%;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.link-line:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+/* Card lift */
+.card-lift {
+  transition:
+    transform 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.45s ease,
+    border-color 0.3s ease;
+}
+.card-lift:hover {
+  transform: translateY(-4px);
+  border-color: rgba(23, 20, 15, 0.22);
+  box-shadow: 0 28px 56px -24px rgba(23, 20, 15, 0.28);
+}
+
+/* Кнопки: подъём на hover, отклик на press */
+.lift {
+  transition:
+    transform 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease,
+    background-color 0.3s ease,
+    color 0.3s ease,
+    border-color 0.3s ease;
+}
+.lift:hover {
+  transform: translateY(-2px);
+}
+.lift:active {
+  transform: translateY(0) scale(0.98);
+}
+
+/* Лёгкое плёночное зерно поверх всего — «дорогая печать» */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 80;
+  pointer-events: none;
+  opacity: 0.05;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+}
+
+/* Hairline rule */
+.rule {
+  border-color: var(--line);
+}
+
+/* Brick courses pattern — subtle, warm */
+.brick-tex {
+  background-image:
+    linear-gradient(rgba(164, 71, 31, 0.05) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(164, 71, 31, 0.05) 1px, transparent 1px);
+  background-size: 64px 32px;
+}
+
+/* Fine dot grid */
+.dot-tex {
+  background-image: radial-gradient(rgba(28, 26, 23, 0.08) 1px, transparent 1px);
+  background-size: 22px 22px;
+}
+
+/* Shimmer for image placeholders */
+.img-ph {
+  position: relative;
+  overflow: hidden;
+  background: #efece6;
+}
+.img-ph::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 40%, rgba(255, 255, 255, 0.4) 50%, transparent 60%);
+  transform: translateX(-100%);
+  animation: shimmer 4s infinite;
+}
+@keyframes shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+/* Diagonal hatch for dark sections */
+.hatch-dark {
+  background-image: repeating-linear-gradient(
+    -45deg,
+    rgba(250, 248, 244, 0.04) 0px,
+    rgba(250, 248, 244, 0.04) 1px,
+    transparent 1px,
+    transparent 9px
+  );
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+@keyframes marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+.animate-float {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Respect reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Кроссплатформенность: тач-устройства и Safari/iOS */
+
+/* Убираем серую подсветку при тапе (iOS/Android) */
+* {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Убираем 300ms-задержку тапа на старых мобильных браузерах */
+button,
+a,
+input,
+select,
+textarea,
+label {
+  touch-action: manipulation;
+}
+
+/* iOS Safari зумит страницу при фокусе на input < 16px — делаем поля ≥16px на мобильных */
+@media (max-width: 640px) {
+  input,
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/* Видимый фокус с клавиатуры на всех браузерах */
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+/* Цвет выделения текста */
+::selection {
+  background: rgba(164, 71, 31, 0.18);
+  color: var(--ink);
+}
+
+/* Фолбэк backdrop-filter для старых Safari (< 15.4) и Яндекс.Браузера */
+@supports not ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+  header {
+    background: var(--paper);
+  }
+}
+
+/* Sticky-шапка не должна перекрывать контент при якоре */
+:target {
+  scroll-margin-top: 96px;
+}
+
+/* Запрет горизонтального скролла от анимаций/паттернов */
+html,
+body {
+  overflow-x: clip;
+}
+
+/* iOS: запрет авто-зумы двойного тапа */
+html {
+  touch-action: manipulation;
+}
+
+/* Плавность скролла с учётом safe-area (кнопки внизу экрана на iPhone) */
+@supports (padding-bottom: env(safe-area-inset-bottom)) {
+  body {
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: var(--paper);
+}
+::-webkit-scrollbar-thumb {
+  background: #d4cfc6;
+  border-radius: 8px;
+  border: 2px solid var(--paper);
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #b8b1a6;
+}
